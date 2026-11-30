@@ -1,0 +1,28 @@
+# Bulk File Deployment Tool
+
+A lightweight desktop utility built with Python and Tkinter for deploying files or resource packages to multiple network destinations, user folders, or workstations simultaneously. Target groups and destination paths are managed through an external JSON configuration file, making it easy to switch between different rooms, teams, or device cohorts.
+
+## Features
+
+* **Profile-Based Target Groups:** Define multiple device or user groups (e.g., *Computer Lab A*, *Staff Laptops*) in an external JSON file and switch between them via a dropdown menu.
+* **Supports Names or Numbers:** Targets can be computer names (`lab-pc-01`), usernames (`user_alpha`), or numeric IDs (`10001`).
+* **Granular Selection:** Destinations load pre-checked for fast deployment, with the option to uncheck specific targets or use **Select All / Deselect All** controls.
+* **Custom Path & Date Templates:** Automatically builds target paths and dated subfolders using `{id}` and `{date}` placeholders.
+* **Zero External Dependencies:** Uses only Python's built-in standard library (`tkinter`, `json`, `shutil`, `os`, `datetime`).
+* **External Config Picker & Live Reload:** Load a JSON config from any local or network location via **Load Config...**, or edit your file and click **Reload** to apply changes immediately.
+
+---
+
+## Requirements
+
+* **Python 3.7 or higher** (includes `tkinter` by default on Windows and macOS; on some Linux distributions, install via `sudo apt-get install python3-tk`).
+* Read/write permissions to the target destination directories.
+
+---
+
+## Installation
+
+1. **Clone or download this repository:**
+   ```bash
+   git clone [https://github.com/YOUR-USERNAME/bulk-file-deployer.git](https://github.com/YOUR-USERNAME/bulk-file-deployer.git)
+   cd bulk-file-deployer

@@ -16,7 +16,9 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 ## Requirements
 
 * **Python 3.7 or higher** (includes `tkinter` by default on Windows and macOS; on some Linux distributions, install via `sudo apt-get install python3-tk`).
+*instal darkdetect `pip install darkdetect` for dark mode handeling 
 * Read/write permissions to the target destination directories.
+
 
 ---
 

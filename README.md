@@ -24,5 +24,5 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 
 1. **Clone or download this repository:**
    ```bash
-   git clone [https://github.com/YOUR-USERNAME/bulk-file-deployer.git](https://github.com/YOUR-USERNAME/bulk-file-deployer.git)
+   git clone [https://github.com/josephives-ark6-droid/bulk-file-deployer.git](https://github.com/YOUR-USERNAME/bulk-file-deployer.git)
    cd bulk-file-deployer

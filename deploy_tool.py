@@ -54,6 +54,7 @@ class BulkFileDeployApp:
     self.date_format = "%d-%m-%Y"
     self.profiles = {}
     self.config_valid = False
+    self.custom_base_dir = ""
 
     # Detect initial system theme (cross-platform)
     current_os_theme = darkdetect.theme()
@@ -137,6 +138,31 @@ class BulkFileDeployApp:
     )
     self.target_frame.pack(fill="both", expand=True, padx=15, pady=5)
 
+    # Custom Base Folder Row
+    self.dest_dir_row = tk.Frame(self.target_frame)
+    self.dest_dir_row.pack(fill="x", padx=8, pady=(6, 2))
+
+    self.dest_dir_label = tk.Label(
+        self.dest_dir_row,
+        text="Base Folder: Using JSON template",
+        anchor="w",
+    )
+    self.dest_dir_label.pack(side=tk.LEFT, fill="x", expand=True)
+
+    self.browse_dest_btn = ttk.Button(
+        self.dest_dir_row,
+        text="Choose Folder...",
+        command=self.browse_dest_folder,
+    )
+    self.browse_dest_btn.pack(side=tk.RIGHT, padx=(5, 0))
+
+    self.reset_dest_btn = ttk.Button(
+        self.dest_dir_row,
+        text="Reset",
+        command=self.reset_dest_folder,
+    )
+    self.reset_dest_btn.pack(side=tk.RIGHT)
+
     self.canvas = tk.Canvas(self.target_frame, highlightthickness=0)
     self.scrollbar = ttk.Scrollbar(
         self.target_frame, orient="vertical", command=self.canvas.yview
@@ -205,7 +231,12 @@ class BulkFileDeployApp:
 
     self.root.configure(bg=t["bg"])
 
-    for frame in (self.cfg_row, self.btn_row, self.btn_sub_frame):
+    for frame in (
+        self.cfg_row,
+        self.btn_row,
+        self.dest_dir_row,
+        self.btn_sub_frame,
+    ):
       frame.configure(bg=t["bg"])
 
     for lframe in (
@@ -259,6 +290,9 @@ class BulkFileDeployApp:
 
     status_color = t["success"] if self.config_valid else t["error"]
     self.config_label.configure(bg=t["bg"], fg=status_color)
+    status_color = t["success"] if self.config_valid else t["error"]
+    self.config_label.configure(bg=t["bg"], fg=status_color)
+    self.dest_dir_label.configure(bg=t["bg"], fg=t["fg"])
 
     self.file_listbox.configure(
         bg=t["surface"],
@@ -401,6 +435,16 @@ class BulkFileDeployApp:
   def clear_files(self):
     self.selected_files = []
     self.file_listbox.delete(0, tk.END)
+
+  def browse_dest_folder(self):
+     folder = filedialog.askdirectory(title="Select Base Destination Folder")
+     if folder:
+      self.custom_base_dir = folder
+      self.dest_dir_label.config(text=f"Base Folder: {folder}")
+
+  def reset_dest_folder(self):
+    self.custom_base_dir = ""
+    self.dest_dir_label.config(text="Base Folder: Using JSON template")
 
   def select_all(self):
     for var in self.target_vars.values():

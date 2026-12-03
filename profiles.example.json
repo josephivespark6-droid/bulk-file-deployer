@@ -8,7 +8,7 @@
     "step_6_date_format": "Set 'date_format' using Python date codes: %d-%m-%Y = 30-11-2026 | %Y-%m-%d = 2026-11-30 | %d.%m.%Y = 30.11.2026",
     "note": "You can leave or delete this '_instructions' block—the application ignores it automatically."
   },
-  "destination_template": "\\\\YOUR-SERVER-NAME\\{id}$\\{date}",
+  "destination_template": "\\\\YOUR-SERVER-NAME\\{target}$\\{date}",
   "date_format": "%d-%m-%Y",
   "profiles": {
     "Main Exam Hall (Named Accounts)": [

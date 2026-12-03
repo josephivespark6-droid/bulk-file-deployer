@@ -99,7 +99,7 @@ class BulkFileDeployApp:
 
     self.select_files_btn = ttk.Button(
         self.btn_row,
-        text="Browse Files...",
+        text="Add Files...",
         command=self.browse_files,
         style="Primary.TButton",
     )
@@ -427,7 +427,16 @@ class BulkFileDeployApp:
   def browse_files(self):
     filenames = filedialog.askopenfilenames(title="Select Files to Deploy")
     if filenames:
-      self.selected_files = list(filenames)
+      selected_paths = {
+          os.path.normcase(os.path.abspath(filename))
+          for filename in self.selected_files
+      }
+      for filename in filenames:
+        normalized_path = os.path.normcase(os.path.abspath(filename))
+        if normalized_path not in selected_paths:
+          self.selected_files.append(filename)
+          selected_paths.add(normalized_path)
+
       self.file_listbox.delete(0, tk.END)
       for f in self.selected_files:
         self.file_listbox.insert(tk.END, os.path.basename(f))

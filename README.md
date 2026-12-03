@@ -8,6 +8,7 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 * **Supports Names or Numbers:** Targets can be computer names (`lab-pc-01`), usernames (`user_alpha`), or numeric IDs (`10001`).
 * **Granular Selection:** Destinations load pre-checked for fast deployment, with the option to uncheck specific targets or use **Select All / Deselect All** controls.
 * **Custom Path & Date Templates:** Automatically builds target paths and dated subfolders using `{id}` and `{date}` placeholders.
+* **Multiple File Deployment:** Add multiple files in one selection (use Ctrl or Shift in the file picker), or add more files in another pass. Duplicate paths are ignored.
 * **External Config Picker & Live Reload:** Load a JSON config from any local or network location via **Load Config...**, or edit your file and click **Reload** to apply changes immediately.
 
 ---

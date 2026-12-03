@@ -8,7 +8,6 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 * **Supports Names or Numbers:** Targets can be computer names (`lab-pc-01`), usernames (`user_alpha`), or numeric IDs (`10001`).
 * **Granular Selection:** Destinations load pre-checked for fast deployment, with the option to uncheck specific targets or use **Select All / Deselect All** controls.
 * **Custom Path & Date Templates:** Automatically builds target paths and dated subfolders using `{id}` and `{date}` placeholders.
-* **Zero External Dependencies:** Uses only Python's built-in standard library (`tkinter`, `json`, `shutil`, `os`, `datetime`).
 * **External Config Picker & Live Reload:** Load a JSON config from any local or network location via **Load Config...**, or edit your file and click **Reload** to apply changes immediately.
 
 ---
@@ -16,7 +15,7 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 ## Requirements
 
 * **Python 3.7 or higher** (includes `tkinter` by default on Windows and macOS; on some Linux distributions, install via `sudo apt-get install python3-tk`).
-*instal darkdetect `pip install darkdetect` for dark mode handeling 
+*instal **darkdetect** `pip install darkdetect` for dark mode handling and application  
 * Read/write permissions to the target destination directories.
 
 

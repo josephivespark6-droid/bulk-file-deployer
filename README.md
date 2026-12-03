@@ -1,8 +1,10 @@
-# Bulk File Deployment Tool
+# Bulk File Deployment Tool v1.1.0
 
 A lightweight desktop utility built with Python and Tkinter for deploying files or resource packages to multiple network destinations, user folders, or workstations simultaneously. Target groups and destination paths are managed through an external JSON configuration file, making it easy to switch between different rooms, teams, or device cohorts.
 
 ## Features
+
+**v1.1.0:** Add multiple files in one selection or across multiple selections; duplicate paths are ignored.
 
 * **Profile-Based Target Groups:** Define multiple device or user groups (e.g., *Computer Lab A*, *Staff Laptops*) in an external JSON file and switch between them via a dropdown menu.
 * **Supports Names or Numbers:** Targets can be computer names (`lab-pc-01`), usernames (`user_alpha`), or numeric IDs (`10001`).

@@ -6,6 +6,8 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import darkdetect
 
+APP_VERSION = "1.1.0"
+
 THEMES = {
     "Light": {
         "bg": "#F0F0F0",
@@ -45,7 +47,7 @@ class BulkFileDeployApp:
 
   def __init__(self, root):
     self.root = root
-    self.root.title("Bulk File Deployment Tool")
+    self.root.title(f"Bulk File Deployment Tool v{APP_VERSION}")
     self.root.geometry("600x730")
 
     self.selected_files = []

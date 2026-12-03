@@ -2,6 +2,7 @@ from datetime import datetime
 import json
 import os
 import shutil
+import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import darkdetect
@@ -51,7 +52,15 @@ class BulkFileDeployApp:
     self.root.geometry("600x730")
 
     self.selected_files = []
-    self.config_path = os.path.abspath("profiles.json")
+    if getattr(sys, "frozen", False):
+      app_dir = os.path.dirname(os.path.abspath(sys.executable))
+      if sys.platform == "darwin":
+        app_dir = os.path.dirname(
+            os.path.dirname(os.path.dirname(app_dir))
+        )
+    else:
+      app_dir = os.path.dirname(os.path.abspath(__file__))
+    self.config_path = os.path.join(app_dir, "profiles.json")
     self.dest_template = ""
     self.date_format = "%d-%m-%Y"
     self.profiles = {}

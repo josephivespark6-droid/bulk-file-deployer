@@ -1,0 +1,82 @@
+name: Build release packages
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+          - os: ubuntu-latest
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pyinstaller darkdetect
+
+      - name: Build Windows and Linux executables
+        if: runner.os != 'macOS'
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name BulkFileDeployer deploy_tool.py
+
+      - name: Build macOS app
+        if: runner.os == 'macOS'
+        run: python -m PyInstaller --noconfirm --clean --windowed --name BulkFileDeployer deploy_tool.py
+
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path package | Out-Null
+          Copy-Item dist\BulkFileDeployer.exe, README.md, profiles.example.json -Destination package
+          Compress-Archive -Path package\* -DestinationPath "BulkFileDeployer-$($env:GITHUB_REF_NAME)-windows.zip"
+
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        run: |
+          mkdir package
+          cp -R dist/BulkFileDeployer.app package/
+          cp README.md profiles.example.json package/
+          (cd package && zip -r "../BulkFileDeployer-${GITHUB_REF_NAME}-macos.zip" .)
+
+      - name: Package Linux
+        if: runner.os == 'Linux'
+        run: |
+          mkdir package
+          cp dist/BulkFileDeployer README.md profiles.example.json package/
+          (cd package && zip -r "../BulkFileDeployer-${GITHUB_REF_NAME}-linux.zip" .)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.platform }}
+          path: BulkFileDeployer-${{ github.ref_name }}-${{ matrix.platform }}.zip
+          if-no-files-found: error
+
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Attach packages to GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" release-assets/*.zip --clobber

@@ -13,6 +13,10 @@ A lightweight desktop utility built with Python and Tkinter for deploying files 
 * **Multiple File Deployment:** Add multiple files in one selection (use Ctrl or Shift in the file picker), or add more files in another pass. Duplicate paths are ignored.
 * **External Config Picker & Live Reload:** Load a JSON config from any local or network location via **Load Config...**, or edit your file and click **Reload** to apply changes immediately.
 
+## Prebuilt Downloads
+
+GitHub releases provide ZIP packages for Windows, macOS, and Linux. Each package includes the application and `profiles.example.json`; rename the sample to `profiles.json` and place it beside the executable or `.app` bundle before launching.
+
 ---
 
 ## Requirements

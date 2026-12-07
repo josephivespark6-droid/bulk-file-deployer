@@ -1,9 +1,16 @@
-profiles.json
+# Python virtual environment and bytecode
 .venv/
 __pycache__/
 *.py[cod]
+
+# PyInstaller build artifacts
 build/
 dist/
 *.spec
+
+# Local packaging and release archives
 package/
 *.zip
+
+# Local user configuration
+profiles.json
